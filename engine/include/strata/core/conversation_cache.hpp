@@ -559,6 +559,15 @@ public:
             if (!entries_[i].pinned() && !(guarded_ != 0 && serials_[i] == guarded_)) n += entries_[i].bytes();
         return n;
     }
+    /// The serials of the entries evict_oldest() may drop, in the order it drops them (oldest first, by the same rule as
+    /// evictable_bytes).  For a caller that writes an entry elsewhere first and takes it only once that worked, so a failed
+    /// write loses nothing (the save-first handoff in generate.cpp).  Nothing is changed.
+    std::vector<uint64_t> evictable_serials() const {
+        std::vector<uint64_t> out;
+        for (size_t i = 0; i < entries_.size(); ++i)
+            if (!entries_[i].pinned() && !(guarded_ != 0 && serials_[i] == guarded_)) out.push_back(serials_[i]);
+        return out;
+    }
 
     // #879: every parked conversation (pinned ones too) and the retained K/V go - after non-finite logits any of them
     // may carry the poison.  Returns how many were parked.

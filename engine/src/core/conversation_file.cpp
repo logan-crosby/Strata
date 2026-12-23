@@ -1230,6 +1230,15 @@ bool session_save_checkpoints(const std::vector<ConversationCheckpoint>& chain, 
     return true;
 }
 
+bool session_file_length(const SavedConversation& image, uint64_t& size,
+                         const std::vector<SessionKvSource>* sources) {
+    Out sizing;
+    put_payload(sizing, image, sources);
+    if (!sizing.ok || sizing.n > UINT64_MAX - kHeader - kTrailer) return false;
+    size = kHeader + sizing.n + kTrailer;
+    return size <= SIZE_MAX;
+}
+
 int64_t session_phase_limit_s(uint64_t bytes) {
     return std::min<int64_t>(3600, 60 + (int64_t) std::min<uint64_t>(bytes >> 22, 3600));
 }

@@ -169,6 +169,9 @@ struct SessionWriteOptions {
 // at `path` and removes only this call's own temporary file.  A failure of the folder flush AFTER the rename returns
 // false with `status->published`: the new file is at `path` (the old one is gone), its directory entry may not
 // survive a power loss.  A filesystem that cannot flush a folder (EINVAL) is not a failure; `status` says so.
+struct SessionKvSource;
+bool session_file_length(const SavedConversation& image, uint64_t& size,
+                         const std::vector<SessionKvSource>* sources = nullptr);
 bool session_file_write(const std::string& path, const SavedConversation& image, const SessionFileIdentity& id,
                         size_t& bytes, std::string& error, const SessionWriteOptions& options = {},
                         SessionStatus* status = nullptr);
