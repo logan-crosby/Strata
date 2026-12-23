@@ -1,3 +1,5 @@
+> **Experimental fork.** See [SSD retention and save-first handoff](examples/ssd-retention/README.md) for the source changes, test commands, results and limitations. This branch uses the historical 0.2.33 engine tree. The release links below point to upstream builds.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="app/host/public/brand/strata-lockup-dark.svg">
